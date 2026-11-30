@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {analyze} from './analytics.js';import {demoData} from './demo.js';
+test('aggregation and filters',()=>{const data=demoData();const a=analyze({language:'English',days:7,...data});const b=analyze({language:'English',days:30,...data});assert.equal(a.totalWords,12);assert.equal(a.timeline.length,7);assert.equal(b.timeline.length,30);assert.ok(b.totalAttempts>a.totalAttempts);assert.equal(a.performance.reduce((s,x)=>s+x.attempts,0),a.totalAttempts);assert.ok(a.weakWords.every(w=>w.accuracy<60));});
